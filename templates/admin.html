@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="/static/admin.css">
+  
+</head>
+<body>
+
+<!-- Header with Logo -->
+<header class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md">
+  <div class="max-w-7xl mx-auto flex items-center justify-between py-4 px-6">
+    <div class="flex items-center space-x-3">
+      <img src="/static/logo.png" alt="Logo" class="h-10 w-10 rounded-full shadow-md">
+      <h1 class="text-2xl font-bold tracking-wide">Barplexity Admin Panel</h1>
+    </div>
+    <a href="{{ url_for('logout') }}" class="bg-white text-blue-700 px-4 py-2 rounded-lg font-semibold shadow hover:bg-gray-100 transition">
+      Logout
+    </a>
+  </div>
+</header>
+
+<!-- Dashboard Card -->
+<div class="card">
+  <h2 class="text-3xl font-bold mb-6 text-gray-800 text-center">Manage Users</h2>
+  
+  <div class="overflow-x-auto">
+    <table class="w-full border-collapse rounded-lg overflow-hidden shadow-md">
+      <thead>
+        <tr class="bg-blue-100 text-gray-700">
+          <th class="px-4 py-3 text-left">Name</th>
+          <th class="px-4 py-3 text-left">Email</th>
+          <th class="px-4 py-3 text-center">Status</th>
+          <th class="px-4 py-3 text-center">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for user in users %}
+        <tr class="border-b hover:bg-gray-50">
+          <td class="px-4 py-3 font-medium text-gray-800">{{ user.name }}</td>
+          <td class="px-4 py-3 text-gray-600">{{ user.email }}</td>
+          <td class="px-4 py-3 text-center">
+            <span class="status {% if user.is_blocked %}blocked{% else %}active{% endif %}">
+              {% if user.is_blocked %}Blocked{% else %}Active{% endif %}
+            </span>
+          </td>
+          <td class="px-4 py-3 flex justify-center gap-2">
+            <a href="{{ url_for('block_user', user_id=user.id) }}" class="btn btn-block">
+              {% if user.is_blocked %}Unblock{% else %}Block{% endif %}
+            </a>
+            <a href="{{ url_for('delete_user', user_id=user.id) }}" 
+               class="btn btn-delete" 
+               onclick="return confirm('Are you sure? This will ban the user.')">
+              Delete
+            </a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</body>
+</html>

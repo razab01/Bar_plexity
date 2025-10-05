@@ -1,0 +1,44 @@
+ body { font-family: 'Inter', sans-serif; background: #f0f4f8; }
+  .sidebar { width: 280px; background: linear-gradient(to bottom, #6366f1, #ec4899); color: white; padding: 20px; height: 100vh; overflow-y: auto; }
+  .chat-item { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 10px 15px; 
+    margin-bottom: 10px; 
+    border-radius: 10px; 
+    text-decoration: none; 
+    color: white; 
+    cursor: pointer; 
+    transition: 0.2s; 
+    position: relative;
+    opacity: 0.95;
+  }
+  .chat-item:hover, .chat-item.active { 
+    background: rgba(255,255,255,0.2); 
+  }
+  .delete-btn { 
+    display: inline-block; 
+    margin-left: 10px; 
+    cursor: pointer; 
+    color: white;
+    font-size: 16px;
+    opacity: 0; 
+    transition: opacity 0.3s ease;
+  }
+  .chat-item:hover .delete-btn { 
+    opacity: 1; 
+  }
+  .chat-container { flex: 1; display: flex; flex-direction: column; height: 100vh; }
+  .chat-header { padding: 15px 20px; background: white; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+  .chat-window { flex: 1; padding: 20px; overflow-y: auto; background: #f9fafb; }
+  .message { padding: 10px 15px; border-radius: 10px; margin-bottom: 10px; max-width: 70%; opacity: 0; transform: translateY(20px); animation: fadeIn 0.3s forwards; }
+  .user { background: #e0e7ff; align-self: flex-end; }
+  .bot { background: #f3f4f6; align-self: flex-start; }
+  .chat-input { display: flex; padding: 15px; background: #fff; border-top: 1px solid #ddd; }
+  .chat-input input { flex: 1; padding: 10px 15px; border-radius: 10px; border: 1px solid #ccc; outline: none; }
+  .chat-input button { margin-left: 10px; padding: 10px 20px; border-radius: 10px; background: #6366f1; color: white; font-weight: bold; border: none; cursor: pointer; transition: 0.2s; }
+  .chat-input button:hover { background: #4f46e5; }
+  .logo { width: 120px; height: auto; margin-bottom: 20px; display: block; margin-left: auto; margin-right: auto; }
+  .new-chat-btn { background: rgba(255,255,255,0.2); font-weight: bold; text-align: center; border-radius: 10px; margin-bottom: 20px; cursor: pointer; display: block; padding: 10px 0; }
+  @keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }

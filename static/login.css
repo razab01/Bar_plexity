@@ -1,0 +1,22 @@
+body { font-family: 'Inter', sans-serif; }
+.container, .form-container, .overlay-container, .overlay { transition: all 0.6s ease-in-out; }
+/* Default container height */
+.container { min-height: 520px; }
+/* Expand height when signup is active */
+.container.right-panel-active { min-height: 650px; }
+/* Default hidden signup */
+.sign-up-container { opacity: 0; z-index: 1; }
+.sign-in-container { opacity: 1; z-index: 2; }
+/* When right-panel-active */
+.container.right-panel-active .sign-in-container { transform: translateX(100%); opacity: 0; z-index: 1; }
+.container.right-panel-active .sign-up-container { transform: translateX(100%); opacity: 1; z-index: 2; }
+.container.right-panel-active .overlay-container { transform: translateX(-100%); }
+.container.right-panel-active .overlay { transform: translateX(50%); }
+.container.right-panel-active .overlay-left { transform: translateX(0); }
+.container.right-panel-active .overlay-right { transform: translateX(20%); }
+/* Shake animation */
+.shake { animation: shake 0.5s ease-in-out; }
+@keyframes shake { 0%,100%{transform:translateX(0);}20%,60%{transform:translateX(-10px);}40%,80%{transform:translateX(10px);} }
+/* Lock icon animation */
+#lock-shackle { transition: transform 0.3s ease-in-out; transform-origin: 10px 20px; }
+#lock-body { transition: transform 0.1s ease-in-out; }

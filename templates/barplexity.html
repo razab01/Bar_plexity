@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Welcome to Barplexity</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/barplexity.css">
+</head>
+<body class="flex items-center justify-center min-h-screen">
+  <div class="card">
+    <img src="/static/logo.png" alt="Barplexity Logo" class="logo mx-auto mb-8">
+    <h1 class="text-4xl md:text-5xl font-bold mb-4">Welcome to Barplexity</h1>
+    <p class="text-lg md:text-xl mb-8">
+      Unlock your learning journey and explore endless possibilities with our AI-powered platform.
+      <br>Want to know us more? Click below to get started!
+    </p>
+    <a href="{{ url_for('login_page') }}" class="cta-btn">Get Started</a>
+  </div>
+</body>
+</html>

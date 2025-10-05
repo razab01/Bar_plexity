@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Login Page</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/static/login.css" />
+</head>
+<body class="bg-silver-100 flex items-center justify-center min-h-screen">
+<div class="container relative bg-white rounded-2xl shadow-2xl w-full max-w-4xl overflow-hidden" id="container">
+
+  <!-- SIGN UP FORM -->
+  <div class="flex form-container absolute top-0 h-full left-0 w-1/2 sign-up-container overflow-y-auto bg-gradient-to-tr from-indigo-500 to-pink-500 shadow-lg">
+    <div class="flex flex-col items-center justify-start mt-8 mb-8 px-4">
+      <img src="/static/logo.png" alt="Barplexity" class="w-32 h-32 object-contain mb-6"/>
+      <form id="signupForm" method="POST" action="{{ url_for('signup') }}" class="flex flex-col items-center justify-start w-full max-w-md text-center p-6">
+        <h1 class="font-bold text-3xl text-gray-800 mb-4">Create Account</h1>
+        <input  type="text" id="signupName" name="name" placeholder="Name" class="bg-gray-100 border-none p-3 my-2 w-full rounded-lg outline-none" autocomplete="name" required/>
+        <input  type="email" id="signupEmail" name="email" placeholder="Email" class="bg-gray-100 border-none p-3 my-2 w-full rounded-lg outline-none" autocomplete="email" required/>
+        <div class="relative w-full my-2">
+          <input type="password" id="signupPassword" name="password" placeholder="Password" class="bg-gray-100 border-none p-3 w-full rounded-lg outline-none pr-10" autocomplete="password" required/>
+          <button type="button" id="toggleSignupPassword" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500">👁️</button>
+        </div>
+        <div class="relative w-full my-2">
+          <input type="password" id="signupConfirm" placeholder="Confirm Password" class="bg-gray-100 border-none p-3 w-full rounded-lg outline-none pr-10" required/>
+          <button type="button" id="toggleSignupConfirm" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500">👁️</button>
+        </div>
+        <p id="signupMessage" class="h-6 text-sm"></p>
+        <button type="submit" class="rounded-full bg-gradient-to-r from-indigo-600 to-pink-500 text-white text-sm font-bold py-3 px-12 uppercase tracking-wider mt-4">Sign Up</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SIGN IN FORM -->
+  <div class="form-container absolute top-0 h-full left-0 w-1/2 sign-in-container">
+    <div class="p-5 bg-gradient-to-tr from-indigo-500 to-pink-500 shadow-lg flex flex-col items-center">
+      <img src="/static/logo.png" alt="Barplexity" class="w-32 h-32 object-contain mb-6"/>
+      <form id="loginForm" method="POST" action="{{ url_for('signin') }}" class="flex items-center justify-center flex-col px-12 w-full max-w-md text-center">
+        <h1 class="font-bold text-3xl text-gray-800 mb-4">Sign in</h1>
+        <div class="mb-4">
+          <svg id="lockIcon" class="w-16 h-16 text-gray-300" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g id="lock-shackle">
+              <path d="M14 20V14C14 8.47715 18.4772 4 24 4C29.5228 4 34 8.47715 34 14V20" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <rect id="lock-body" x="6" y="20" width="36" height="24" rx="4" fill="currentColor"/>
+          </svg>
+        </div>
+        <input  type="email" name="email" id="loginEmail" placeholder="Email" class="bg-gray-100 border-none p-3 my-2 w-full rounded-lg outline-none" value="test@example.com" required/>
+        <div class="relative w-full my-2">
+          <input  type="password" name="password" id="passwordInput" placeholder="Password" class="bg-gray-100 border-none p-3 w-full rounded-lg outline-none pr-10" required/>
+          <button type="button" id="toggleLoginPassword" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500">👁️</button>
+        </div>
+        <p id="feedbackMessage" class="h-6 text-sm text-red-500"></p>
+        <button type="submit" class="rounded-full bg-indigo-600 text-white text-sm font-bold py-3 px-12 uppercase tracking-wider mt-2">Sign In</button>
+      </form>
+      
+    </div>
+  </div>
+
+  <!-- OVERLAY -->
+  <div class="overlay-container absolute top-0 left-1/2 w-1/2 h-full overflow-hidden z-50">
+    <div class="overlay bg-gradient-to-r from-pink-500 to-indigo-500 relative -left-full h-full w-[200%]">
+      <div class="overlay-panel absolute flex items-center justify-center flex-col px-10 text-center top-0 h-full w-1/2 transform overlay-left">
+        <h1 class="font-bold text-white text-3xl mb-4">Welcome Back!</h1>
+        <p class="text-base text-white font-light mb-6">To keep connected with us please login with your personal info</p>
+        <button class="rounded-full border border-white text-white text-sm font-bold py-3 px-12 uppercase tracking-wider" id="signIn">Sign In</button>
+      </div>
+      <div class="overlay-panel absolute flex items-center justify-center flex-col px-10 text-center top-0 h-full w-1/2 transform right-0 overlay-right bg-gradient-to-br from-pink-500 to-indigo-600 backdrop-blur-md rounded-l-2">
+        <h1 class="font-bold text-white text-3xl mb-4">Hello, Friend!</h1>
+        <p class="text-base text-white font-light mb-6">Enter your personal details and start your journey with us</p>
+        <button class="rounded-full border border-white text-white text-sm font-bold py-3 px-12 uppercase tracking-wider hover:bg-white hover:text-indigo-600 transition duration-300" id="signUp">Sign Up</button>
+      </div>
+    </div>
+  </div>
+
+<div id="flash-data" data-messages='{{ get_flashed_messages(with_categories=true) | tojson }}'></div>
+<div id="toastContainer" class="fixed top-5 right-5 flex flex-col gap-2 z-[9999]"></div>
+
+
+
+
+<script src="/static/login.js"></script>
+
+</body>
+</html>
