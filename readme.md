@@ -153,16 +153,7 @@ Users can sign up, login, and interact with a chatbot powered by the Gemini API.
 3. Always check for nullable fields before committing to the database.
 4. Admin and user functionalities need proper route access checks.
 
----
 
-### Future Improvements
-
-* Implement **password hashing** for secure login.
-* Add **frontend improvements** with Bootstrap/JS.
-* Add **chat history export** for users.
-* Deploy the app on **Heroku or a cloud server**.
-
----
 
 ## How to Run
 
